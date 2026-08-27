@@ -24,6 +24,10 @@ jobs:
         run: |
           mkdir -p _site
           unzip -q mukamuka-site-deploy.zip -d _site
+      - name: Block search indexing
+        run: |
+          sed -i 's#<meta name="viewport" content="width=device-width, initial-scale=1"/>#&<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex"/>#' _site/index.html
+          printf 'User-agent: *\nDisallow: /\n' > _site/robots.txt
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
